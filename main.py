@@ -59,7 +59,7 @@ def import_csv_to_mysql(file_path):
                 raw_price = row.get("price", "0").replace("$", "").replace(",", "").strip()
                 clean_price = float(raw_price) if raw_price else 0.00
                 
-                raw_fee = row.get("service fee", "0").replace("$", "").replace(",", "").strip()
+                raw_fee = str(row.get("service_fee") or row.get("service fee") or "0").replace("$", "").replace(",", "").strip()
                 clean_fee = float(raw_fee) if raw_fee else 0.00
 
                 # Prepare the tuple for insertion (handle empty strings turning into None/NULL)
