@@ -59,35 +59,35 @@ def import_csv_to_mysql(file_path):
                 raw_price = row.get("price", "0").replace("$", "").replace(",", "").strip()
                 clean_price = float(raw_price) if raw_price else 0.00
                 
-                raw_fee = row.get("service_fee", "0").replace("$", "").replace(",", "").strip()
+                raw_fee = str(row.get("service_fee") or row.get("service fee") or "0").replace("$", "").replace(",", "").strip()
                 clean_fee = float(raw_fee) if raw_fee else 0.00
 
                 # Prepare the tuple for insertion (handle empty strings turning into None/NULL)
                 validated_data = (
                     row["id"], 
-                    row["name"], 
-                    row["host_id"], 
+                    row["NAME"], 
+                    row["host id"], 
                     row["host_identity_verified"], 
-                    row["host_name"], 
-                    row["neighbourhood_group"], 
+                    row["host name"], 
+                    row["neighbourhood group"], 
                     row["neighbourhood"], 
                     row["lat"] or None, 
                     row["long"] or None, 
                     row["country"], 
-                    row["country_code"], 
+                    row["country code"], 
                     row["instant_bookable"], 
                     row["cancellation_policy"], 
-                    row["room_type"], 
-                    row["construction_year"] or None, 
+                    row["room type"], 
+                    row["Construction year"] or None, 
                     clean_price, 
                     clean_fee, 
-                    row["minimum_nights"] or None, 
-                    row["number_of_reviews"] or None, 
-                    row["last_review"], 
-                    row["reviews_per_month"] or None, 
-                    row["review_rate_number"] or None, 
-                    row["calculated_host_listings_count"] or None, 
-                    row["availability_365"] or None, 
+                    row["minimum nights"] or None, 
+                    row["number of reviews"] or None, 
+                    row["last review"], 
+                    row["reviews per month"] or None, 
+                    row["review rate number"] or None, 
+                    row["calculated host listings count"] or None, 
+                    row["availability 365"] or None, 
                     row["house_rules"]
                 )
 
@@ -110,3 +110,5 @@ if __name__ == "__main__":
     print("Initializing Airbnb Data Import...")
     path = select_csv_file()
     import_csv_to_mysql(path)
+
+
