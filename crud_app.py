@@ -13,7 +13,7 @@ from mysql.connector import Error
 DB_CONFIG = {
     "host": "localhost",
     "user": "root",         # change to your MySQL username
-    "password": "",         # change to your MySQL password
+    "password": "root",         # change to your MySQL password
     "database": "airbnb_db" # change to your schema name
 }
 
@@ -101,7 +101,7 @@ def retrieve_by_id(conn):
         print("id must be an integer.")
         return
 
-    cursor = conn.cursor()
+    cursor = conn.cursor()``
     try:
         cursor.callproc("sp_retrieve_by_id", [p_id])
         found = False
